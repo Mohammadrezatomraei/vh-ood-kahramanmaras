@@ -1,0 +1,16 @@
+% F3 locked mean residual (obs - pred) by period: all records (two-way bootstrap CI) and by station group (earthquake-bootstrap CI).
+\begin{tikzpicture}
+\begin{axis}[xmode=log, vhbase, vhperiod, height=6cm, xlabel={Period $T$ [s]}, ylabel={Mean residual $y^\mathrm{obs}-y^\mathrm{pred}$},
+  ymin=-0.22, ymax=0.52, legend columns=3,
+  legend style={at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=6pt}}]
+\addplot[refGray, line width=0.8pt, forget plot] coordinates {(0.075,0) (13.5,0)};
+\addplot[black, mark=*, line width=1.8pt, vherr] table[x=T, y=all, y error plus=all_hi, y error minus=all_lo] {\figdatadir/fig_bias_period.dat};
+\addlegendentry{All locked records}
+\addplot[iyiRenk, dashed, mark=square*, vherr] table[x=x_seen, y=seen, y error plus=seen_hi, y error minus=seen_lo] {\figdatadir/fig_bias_period.dat};
+\addlegendentry{Seen stations}
+\addplot[kotuRenk, dashed, mark=triangle*, vherr] table[x=x_unseen, y=unseen, y error plus=unseen_hi, y error minus=unseen_lo] {\figdatadir/fig_bias_period.dat};
+\addlegendentry{Unseen stations}
+\node[font=\scriptsize\itshape, anchor=north west, fill=white, inner sep=1pt] at (rel axis cs:0.01,0.98) {V/H under-predicted};
+\node[font=\scriptsize\itshape, anchor=south west, fill=white, inner sep=1pt] at (rel axis cs:0.01,0.02) {V/H over-predicted};
+\end{axis}
+\end{tikzpicture}

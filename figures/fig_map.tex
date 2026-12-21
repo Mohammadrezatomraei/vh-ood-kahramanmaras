@@ -1,0 +1,53 @@
+% F10 (round 2) locked 2023 Kahramanmaras sequence: epicentres and recording stations (a);
+% station-mean within-event residual of the CV-selected model at T = 5 s (b).
+% Basemap: shaded relief from the GMRT grid (Ryan et al. 2009), rendered by figures/scripts/fig_data_overview.py
+% into \figdatadir/fig_map_relief.png (extent in fig_map_relief_extent.tex); sea areas show the coastline.
+% ---------------------------------------------------------------------------------------------------------
+% AUTHOR PLACEHOLDER: national border and the 2023 surface-rupture traces
+% (East Anatolian Fault / Cardak segments) must be supplied by the author, e.g. as
+%   \addplot[black!60, line width=0.6pt] table[x=lon, y=lat] {\figdatadir/<coastline>.dat};
+%   \addplot[black, line width=1.2pt] table[x=lon, y=lat] {\figdatadir/<rupture_traces>.dat};
+% inserted as the FIRST plots of both panels. No such data are fabricated here.
+% ---------------------------------------------------------------------------------------------------------
+\input{\figdatadir/fig_map_labels.tex}\input{\figdatadir/fig_map_relief_extent.tex}% mainshock coordinates (\msPazLon, ...) generated from L_map_events.csv
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=1.4cm},
+  width=0.86\linewidth, unit vector ratio=0.79 1, xmin=31.8, xmax=42.8, ymin=35.0, ymax=42.0,
+  axis on top, tick label style={font=\footnotesize}, label style={font=\small},
+  xtick={32,34,...,42}, ytick={35,36,...,42},
+  xticklabel={$\pgfmathprintnumber{\tick}^{\circ}$E}, yticklabel={$\pgfmathprintnumber{\tick}^{\circ}$N},
+  legend style={font=\footnotesize, draw=black!30, fill=white, fill opacity=0.9, text opacity=1}]
+\nextgroupplot[ylabel={Latitude}, legend pos=north west, legend cell align=left,
+  title={(a) Epicentres and stations}, title style={font=\small, at={(0.98,0.97)}, anchor=north east, fill=white, inner sep=1pt}]
+\addplot[forget plot] graphics[xmin=\reliefXmin, xmax=\reliefXmax, ymin=\reliefYmin, ymax=\reliefYmax] {\figdatadir/fig_map_relief.png};
+\addplot[only marks, mark=*, mark size=1.2pt, draw=white, fill=iyiRenk, line width=0.25pt] table[x=lon, y=lat] {\figdatadir/fig_map_st_seen.dat};
+\addlegendentry{Station seen before 2023}
+\addplot[only marks, mark=triangle*, mark size=2.4pt, draw=white, fill=kotuRenk, line width=0.3pt] table[x=lon, y=lat] {\figdatadir/fig_map_st_unseen.dat};
+\addlegendentry{Station unseen before 2023}
+\addplot[only marks, mark=o, okVerm, line width=0.55pt, scatter, point meta=\thisrow{Mag},
+  scatter/use mapped color={draw=okVerm, fill=none},
+  visualization depends on={0.6+0.45*(\thisrow{Mag}-3.4) \as \perpointmarksize},
+  scatter/@pre marker code/.append style={/tikz/mark size=\perpointmarksize}] table[x=lon, y=lat] {\figdatadir/fig_map_aftershocks.dat};
+\addlegendentry{Epicentre (size $\propto M$)}
+\addplot[only marks, mark=star, mark size=5pt, black, line width=1.0pt] table[x=lon, y=lat] {\figdatadir/fig_map_mainshocks.dat};
+\addlegendentry{Mainshocks ($M_\mathrm{w}$ 7.8, 7.7)}
+\draw[black, line width=0.5pt] (axis cs:\msPazLon,\msPazLat) -- ++(axis direction cs:1.55,-0.9) node[anchor=west, font=\footnotesize, fill=white, inner sep=1pt] {Pazarc{\i}k};
+\draw[black, line width=0.5pt] (axis cs:\msElbLon,\msElbLat) -- ++(axis direction cs:0.95,0.8) node[anchor=south west, font=\footnotesize, fill=white, inner sep=1pt] {Elbistan};
+\nextgroupplot[ylabel={Latitude}, xlabel={Longitude},
+  colormap={divrb}{rgb255(0cm)=(0,84,159); rgb255(1cm)=(245,245,245); rgb255(2cm)=(178,24,43)},
+  point meta min=-0.8, point meta max=0.8,
+  colorbar, colorbar style={ylabel={Station-mean $\delta W$ at 5\,s}, ylabel style={font=\footnotesize},
+    tick label style={font=\footnotesize, /pgf/number format/fixed, /pgf/number format/precision=1}, width=0.25cm,
+    unit vector ratio={}, height=6.5cm, at={(1.03,0.5)}, anchor=west, ytick={-0.8,-0.4,0,0.4,0.8}},
+  legend style={at={(0.02,0.02)}, anchor=south west}, legend cell align=left,
+  title={(b) Station-mean within-event residual, $T=5$\,s}, title style={font=\small, at={(0.98,0.97)}, anchor=north east, fill=white, inner sep=1pt}]
+\addplot[forget plot] graphics[xmin=\reliefXmin, xmax=\reliefXmax, ymin=\reliefYmin, ymax=\reliefYmax] {\figdatadir/fig_map_relief.png};
+\addplot[scatter, only marks, mark=*, mark size=1.8pt, point meta=\thisrow{mean_within},
+  scatter/use mapped color={draw=black!50, fill=mapped color}, line width=0.2pt] table[x=lon, y=lat] {\figdatadir/fig_map_resid5_seen.dat};
+\addlegendentry{Seen station}
+\addplot[scatter, only marks, mark=triangle*, mark size=3.0pt, point meta=\thisrow{mean_within},
+  scatter/use mapped color={draw=black, fill=mapped color}, line width=0.5pt] table[x=lon, y=lat] {\figdatadir/fig_map_resid5_unseen.dat};
+\addlegendentry{Unseen station}
+\addplot[only marks, mark=star, mark size=5pt, black, line width=1.0pt, forget plot] table[x=lon, y=lat] {\figdatadir/fig_map_mainshocks.dat};
+\end{groupplot}
+\end{tikzpicture}

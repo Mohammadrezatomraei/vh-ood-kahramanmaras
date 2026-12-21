@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+results/cache/
+results/preds/
+results/logs/
+results/stamps/
+code/oq_verif_data/
+*_smoke.*
+*_preflight.*

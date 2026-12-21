@@ -1,0 +1,30 @@
+% F5 (round 2) crossed-REML variance components of the CV-selected model with 95% Wald CIs:
+% development grouped-CV out-of-fold, locked sequence (all and seen-only stations), other 2023 earthquakes.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 3, vertical sep=0.9cm, x descriptions at=edge bottom},
+  xmode=log, vhbase, vhperiod, height=4.4cm, ymin=0, ymax=0.5]
+\nextgroupplot[ylabel={$\tau$}, legend columns=2, legend cell align=left,
+  legend style={at={(0.5,1.05)}, anchor=south, /tikz/every even column/.append style={column sep=8pt}},
+  title={(a) Between-event}, title style={font=\small, at={(0.02,0.92)}, anchor=north west, fill=white, inner sep=1pt}]
+\addplot[iyiRenk, dashed, mark=*, vherr] table[x=x_dev, y=tau_dev, y error plus=tau_dev_hi, y error minus=tau_dev_lo] {\figdatadir/fig_variance.dat};
+\addlegendentry{Development (grouped-CV out-of-fold)}
+\addplot[kotuRenk, mark=triangle*, line width=1.8pt, vherr] table[x=x_lock, y=tau_lock, y error plus=tau_lock_hi, y error minus=tau_lock_lo] {\figdatadir/fig_variance.dat};
+\addlegendentry{Locked 2023 sequence, all stations}
+\addplot[okOrange, densely dotted, mark=square*, vherr] table[x=x_seen, y=tau_seen, y error plus=tau_seen_hi, y error minus=tau_seen_lo] {\figdatadir/fig_variance.dat};
+\addlegendentry{Locked, seen stations only}
+\addplot[okGreen, dashdotted, mark=diamond*, vherr] table[x=x_oth, y=tau_oth, y error plus=tau_oth_hi, y error minus=tau_oth_lo] {\figdatadir/fig_variance.dat};
+\addlegendentry{Other 2023 earthquakes}
+\nextgroupplot[ylabel={$\phi_{S2S}$},
+  title={(b) Site-to-site}, title style={font=\small, at={(0.02,0.92)}, anchor=north west, fill=white, inner sep=1pt}]
+\addplot[iyiRenk, dashed, mark=*, vherr] table[x=x_dev, y=phi_s2s_dev, y error plus=phi_s2s_dev_hi, y error minus=phi_s2s_dev_lo] {\figdatadir/fig_variance.dat};
+\addplot[kotuRenk, mark=triangle*, line width=1.8pt, vherr] table[x=x_lock, y=phi_s2s_lock, y error plus=phi_s2s_lock_hi, y error minus=phi_s2s_lock_lo] {\figdatadir/fig_variance.dat};
+\addplot[okOrange, densely dotted, mark=square*, vherr] table[x=x_seen, y=phi_s2s_seen, y error plus=phi_s2s_seen_hi, y error minus=phi_s2s_seen_lo] {\figdatadir/fig_variance.dat};
+\addplot[okGreen, dashdotted, mark=diamond*, vherr] table[x=x_oth, y=phi_s2s_oth, y error plus=phi_s2s_oth_hi, y error minus=phi_s2s_oth_lo] {\figdatadir/fig_variance.dat};
+\nextgroupplot[ylabel={$\phi_{SS}$}, xlabel={Period $T$ [s]},
+  title={(c) Single-station within-event}, title style={font=\small, at={(0.02,0.05)}, anchor=south west, fill=white, inner sep=1pt}]
+\addplot[iyiRenk, dashed, mark=*, vherr] table[x=x_dev, y=phi_ss_dev, y error plus=phi_ss_dev_hi, y error minus=phi_ss_dev_lo] {\figdatadir/fig_variance.dat};
+\addplot[kotuRenk, mark=triangle*, line width=1.8pt, vherr] table[x=x_lock, y=phi_ss_lock, y error plus=phi_ss_lock_hi, y error minus=phi_ss_lock_lo] {\figdatadir/fig_variance.dat};
+\addplot[okOrange, densely dotted, mark=square*, vherr] table[x=x_seen, y=phi_ss_seen, y error plus=phi_ss_seen_hi, y error minus=phi_ss_seen_lo] {\figdatadir/fig_variance.dat};
+\addplot[okGreen, dashdotted, mark=diamond*, vherr] table[x=x_oth, y=phi_ss_oth, y error plus=phi_ss_oth_hi, y error minus=phi_ss_oth_lo] {\figdatadir/fig_variance.dat};
+\end{groupplot}
+\end{tikzpicture}

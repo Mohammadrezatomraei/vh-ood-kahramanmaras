@@ -1,0 +1,33 @@
+% Data overview (1/2): magnitude--distance coverage and temporal distribution of the records by partition.
+% Data: \figdatadir/fig_data_mr_*.dat, fig_data_years.dat from figures/scripts/fig_data_overview.py (results/cache/data.pkl).
+% Development records are drawn as occupied (0.1 M x 0.025 log10 R_hyp) cells to keep the plot light; 2023 records use the same cells.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.9cm},
+  width=0.47\linewidth, height=6.4cm, tick label style={font=\footnotesize}, label style={font=\small},
+  legend style={font=\footnotesize, draw=black!30, fill=white, fill opacity=0.9, text opacity=1}]
+\nextgroupplot[xmode=log, xmin=2, xmax=700, ymin=2.3, ymax=8.3, xlabel={Hypocentral distance $R_\mathrm{hyp}$ [km]},
+  ylabel={Magnitude $M$}, xtick={3,10,30,100,300}, xticklabels={3,10,30,100,300}, grid=major, grid style={gray!20},
+  legend columns=2, legend style={at={(1.08,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=6pt}}, legend cell align=left,
+  title={(a)}, title style={font=\small, at={(0.97,0.04)}, anchor=south east, fill=white, inner sep=1pt}]
+\addplot[only marks, mark=square*, mark size=0.75pt, iyiRenk!35] table[x=R, y=M] {\figdatadir/fig_data_mr_dev.dat};
+\addlegendentry{Development (1976--2022)}
+\addplot[only marks, mark=diamond*, mark size=1.1pt, okGreen] table[x=R, y=M] {\figdatadir/fig_data_mr_oth.dat};
+\addlegendentry{Other 2023}
+\addplot[only marks, mark=*, mark size=0.8pt, kotuRenk] table[x=R, y=M] {\figdatadir/fig_data_mr_lock.dat};
+\addlegendentry{Locked sequence}
+\addplot[only marks, mark=*, mark size=1.4pt, draw=black, fill=kotuRenk, line width=0.3pt] table[x=R, y=M] {\figdatadir/fig_data_mr_lock_ms.dat};
+\addlegendentry{Locked mainshocks}
+\draw[black!60, dashed, line width=0.6pt] (axis cs:2,7.6) -- (axis cs:700,7.6) node[pos=0.02, below right, font=\scriptsize, inner sep=1pt, text=black!75, fill=white, fill opacity=0.8, text opacity=1] {development max.};
+\nextgroupplot[ybar stacked, bar width=2.2pt, xmin=1975, xmax=2024.5, ymin=0, xlabel={Origin year},
+  ylabel={Records per year}, xtick={1980,1990,2000,2010,2020}, xticklabel style={/pgf/number format/1000 sep={}},
+  scaled y ticks=false, yticklabel style={/pgf/number format/1000 sep={{,}}}, ymajorgrids, grid style={gray!20},
+  legend pos=north west, legend cell align=left, legend image code/.code={\draw[#1] (0cm,-0.08cm) rectangle (0.22cm,0.1cm);},
+  title={(b)}, title style={font=\small, at={(0.03,0.45)}, anchor=west, fill=white, inner sep=1pt}]
+\addplot[fill=iyiRenk!60, draw=none] table[x=year, y=dev] {\figdatadir/fig_data_years.dat};
+\addlegendentry{Development}
+\addplot[fill=kotuRenk, draw=none] table[x=year, y=lock] {\figdatadir/fig_data_years.dat};
+\addlegendentry{Locked sequence}
+\addplot[fill=okGreen, draw=none] table[x=year, y=oth] {\figdatadir/fig_data_years.dat};
+\addlegendentry{Other 2023}
+\end{groupplot}
+\end{tikzpicture}

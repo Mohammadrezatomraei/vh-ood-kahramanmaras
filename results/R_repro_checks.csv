@@ -1,0 +1,34 @@
+check,ours,ref,abs_diff,tol,ok,detail
+rep0_station_cv_equals_s09_T0.1_XGBoost,0.49320039103790714,0.49320039103790714,0.0,1e-09,True,
+rep1_folds_differ_T0.1,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep1_predictions_differ_T0.1,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.83
+rep2_folds_differ_T0.1,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep2_predictions_differ_T0.1,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 1.01
+rep0_station_cv_equals_s09_T0.2_LightGBM,0.45907283968197654,0.45907283968197654,0.0,1e-09,True,
+rep1_folds_differ_T0.2,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep1_predictions_differ_T0.2,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.465
+rep2_folds_differ_T0.2,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep2_predictions_differ_T0.2,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.629
+rep0_station_cv_equals_s09_T0.5_XGBoost,0.47903599514370904,0.47903599514370904,0.0,1e-09,True,
+rep1_folds_differ_T0.5,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep1_predictions_differ_T0.5,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 1.17
+rep2_folds_differ_T0.5,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep2_predictions_differ_T0.5,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 1.31
+rep0_station_cv_equals_s09_T1_XGBoost,0.45269351299378047,0.45269351299378047,0.0,1e-09,True,
+rep1_folds_differ_T1,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep1_predictions_differ_T1,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.549
+rep2_folds_differ_T1,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep2_predictions_differ_T1,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.715
+rep0_station_cv_equals_s09_T2_XGBoost,0.458412471816139,0.458412471816139,0.0,1e-09,True,
+rep1_folds_differ_T2,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep1_predictions_differ_T2,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.732
+rep2_folds_differ_T2,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep2_predictions_differ_T2,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.799
+rep0_station_cv_equals_s09_T5_XGBoost,0.48168186291679116,0.48168186291679116,0.0,1e-09,True,
+rep1_folds_differ_T5,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep1_predictions_differ_T5,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.654
+rep2_folds_differ_T5,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep2_predictions_differ_T5,1.0,1.0,0.0,0.0,True,max |rep - rep0| event OOF 0.686
+rep0_station_cv_equals_s09_T10_RidgePhysics,0.5219565443678283,0.5219565443678283,0.0,1e-09,True,
+rep1_folds_differ_T10,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0
+rep2_folds_differ_T10,0.0,0.0,0.0,0.0,True,fold partition identical to replicate 0

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and this software release."
+title: "Code and results for: Implicit station identification and a chronologically held-out test of machine-learning V/H spectral-ratio models on the 2023 Kahramanmaraş sequence"
+authors:
+  - family-names: Najaftomaraei
+    given-names: Mohammadreza
+    affiliation: Ostim Technical University
+license: MIT
+version: 1.0.0

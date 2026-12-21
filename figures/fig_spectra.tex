@@ -1,0 +1,37 @@
+% F12 (round 2) example ln(V/H) spectra of one near-fault record of each mainshock: observed, CV-selected ML model
+% (seed 0, 7 model periods), four empirical V/H GMMs (medians), the 2/3 rule and the TBDY-2018 ratio (T_B = 0.5 s).
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=1.4cm}, xmode=log, vhbase, vhperiod, xmin=0.045, xmax=13.5,
+  xtick={0.05,0.1,0.2,0.5,1,2,5,10}, xticklabels={0.05,0.1,0.2,0.5,1,2,5,10},
+  height=5.4cm, ymin=-2.3, ymax=1.0, unbounded coords=jump]
+\nextgroupplot[ylabel={$\ln(V/H)$}, legend columns=4,
+  legend style={at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=4pt}},
+  title={(a) WFID 84149, Pazarc{\i}k $M_\mathrm{w}$ 7.8, $R_\mathrm{JB}=0$\,km}, title style={font=\small, at={(0.02,0.05)}, anchor=south west, fill=white, inner sep=1pt}]
+\addplot[black, mark=none, line width=1.8pt] table[x=T, y=obs] {\figdatadir/fig_spectra_pazarcik_obs.dat};
+\addlegendentry{Observed}
+\addplot[iyiRenk, only marks, mark=*, mark size=2.4pt] table[x=T, y=ml] {\figdatadir/fig_spectra_pazarcik_ml.dat};
+\addlegendentry{ML (selected)}
+\addplot[okOrange, dashed, mark=none] table[x=T, y=BC16] {\figdatadir/fig_spectra_pazarcik_dense.dat};
+\addlegendentry{BC16}
+\addplot[okPurple, dashed, mark=none] table[x=T, y=SBSA16] {\figdatadir/fig_spectra_pazarcik_dense.dat};
+\addlegendentry{SBSA16}
+\addplot[okGreen, dashed, mark=none] table[x=T, y=GA11] {\figdatadir/fig_spectra_pazarcik_dense.dat};
+\addlegendentry{GA11}
+\addplot[okVerm, dashed, mark=none] table[x=T, y=ZEA18] {\figdatadir/fig_spectra_pazarcik_dense.dat};
+\addlegendentry{ZEA18}
+\addplot[refGray, dashdotted, mark=none] table[x=T, y=two3] {\figdatadir/fig_spectra_pazarcik_dense.dat};
+\addlegendentry{V/H $=2/3$}
+\addplot[kotuRenk, densely dotted, mark=none] table[x=T, y=tbdy05] {\figdatadir/fig_spectra_pazarcik_dense.dat};
+\addlegendentry{TBDY-2018, $T_B=0.5$\,s}
+\nextgroupplot[ylabel={$\ln(V/H)$}, xlabel={Period $T$ [s]},
+  title={(b) WFID 86828, Elbistan $M_\mathrm{w}$ 7.7, $R_\mathrm{JB}=4$\,km}, title style={font=\small, at={(0.02,0.05)}, anchor=south west, fill=white, inner sep=1pt}]
+\addplot[black, mark=none, line width=1.8pt] table[x=T, y=obs] {\figdatadir/fig_spectra_elbistan_obs.dat};
+\addplot[iyiRenk, only marks, mark=*, mark size=2.4pt] table[x=T, y=ml] {\figdatadir/fig_spectra_elbistan_ml.dat};
+\addplot[okOrange, dashed, mark=none] table[x=T, y=BC16] {\figdatadir/fig_spectra_elbistan_dense.dat};
+\addplot[okPurple, dashed, mark=none] table[x=T, y=SBSA16] {\figdatadir/fig_spectra_elbistan_dense.dat};
+\addplot[okGreen, dashed, mark=none] table[x=T, y=GA11] {\figdatadir/fig_spectra_elbistan_dense.dat};
+\addplot[okVerm, dashed, mark=none] table[x=T, y=ZEA18] {\figdatadir/fig_spectra_elbistan_dense.dat};
+\addplot[refGray, dashdotted, mark=none] table[x=T, y=two3] {\figdatadir/fig_spectra_elbistan_dense.dat};
+\addplot[kotuRenk, densely dotted, mark=none] table[x=T, y=tbdy05] {\figdatadir/fig_spectra_elbistan_dense.dat};
+\end{groupplot}
+\end{tikzpicture}

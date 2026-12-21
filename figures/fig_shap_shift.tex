@@ -1,0 +1,31 @@
+% F8 (a) mean |SHAP| of LightGBM on the locked set by feature and period; (b) development-vs-2023 covariate shift.
+\pgfplotstableread{\figdatadir/fig_shap_shift_adv.dat}\advtab
+\pgfplotstablegetelem{0}{adv_auc}\of{\advtab}\let\advauc\pgfplotsretval
+\begin{tikzpicture}
+\begin{axis}[xmode=log, vhbase, vhperiod, name=a, height=5.6cm, ylabel={Mean $|$SHAP$|$, locked set}, xlabel={Period $T$ [s]},
+  ymin=0, ymax=0.15, legend columns=5,
+  legend style={at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=5pt}},
+  title={(a)}, title style={font=\small, at={(0.01,0.93)}, anchor=north west, fill=white, inner sep=1pt}]
+\addplot[okOrange, mark=square*] table[x=T, y=Mag] {\figdatadir/fig_shap_shift_a.dat};
+\addlegendentry{$M$}
+\addplot[okPurple, mark=diamond*] table[x=T, y=Depth] {\figdatadir/fig_shap_shift_a.dat};
+\addlegendentry{Depth}
+\addplot[okGreen, mark=pentagon*] table[x=T, y=Rhyp] {\figdatadir/fig_shap_shift_a.dat};
+\addlegendentry{$R_\mathrm{hyp}$}
+\addplot[iyiRenk, mark=*, line width=1.8pt] table[x=T, y=Vs30] {\figdatadir/fig_shap_shift_a.dat};
+\addlegendentry{$V_{S30}$}
+\addplot[kotuRenk, mark=triangle*, line width=1.8pt] table[x=T, y=Elev] {\figdatadir/fig_shap_shift_a.dat};
+\addlegendentry{Elevation}
+\end{axis}
+\begin{axis}[vhbase, at={(a.south west)}, anchor=north west, yshift=-1.5cm, height=5.0cm, ybar, bar width=16pt,
+  xmin=-0.6, xmax=4.6, xtick=data, xticklabels from table={\figdatadir/fig_shap_shift_b.dat}{feature},
+  ymin=0.4, ymax=1.0, ylabel={Univariate AUC, dev vs 2023}, grid=none, ymajorgrids,
+  title={(b)}, title style={font=\small, at={(0.01,0.93)}, anchor=north west, fill=white, inner sep=1pt},
+  nodes near coords, every node near coord/.append style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}]
+\addplot[fill=refGray!40, draw=refGray, line width=0.6pt] table[x=idx, y=auc] {\figdatadir/fig_shap_shift_b.dat};
+\draw[densely dashed, black, line width=0.9pt] (axis cs:-0.6,0.5) -- (axis cs:4.6,0.5);
+\node[font=\scriptsize, anchor=south west, fill=white, inner sep=1pt] at (axis cs:-0.5,0.505) {no shift};
+\node[font=\scriptsize, anchor=north, fill=white, inner sep=2pt, draw=refGray] at (rel axis cs:0.36,0.97)
+  {all five jointly: AUC = \pgfmathprintnumber[fixed, precision=2]{\advauc}};
+\end{axis}
+\end{tikzpicture}

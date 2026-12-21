@@ -1,0 +1,29 @@
+% F2 RMSE across the validation hierarchy (a) and locked-minus-grouped-CV gap for four model families (b).
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=1.3cm}, xmode=log, vhbase, vhperiod]
+\nextgroupplot[ylabel={RMSE of $y(T)$}, ymin=0.28, ymax=0.60,
+  legend columns=4, legend style={at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=6pt}},
+  title={(a) CV-selected model}, title style={font=\small, at={(0.02,0.93)}, anchor=north west, fill=white, inner sep=1pt}]
+\addplot[refGray, dashed, mark=square*] table[x=T, y=random] {\figdatadir/fig_rmse_hierarchy_a.dat};
+\addlegendentry{Random CV}
+\addplot[iyiRenk, mark=*] table[x=T, y=grouped] {\figdatadir/fig_rmse_hierarchy_a.dat};
+\addlegendentry{Grouped CV}
+\addplot[kotuRenk, mark=triangle*, vherr] table[x=T, y=locked, y error plus=locked_hi, y error minus=locked_lo] {\figdatadir/fig_rmse_hierarchy_a.dat};
+\addlegendentry{Locked 2023}
+\addplot[black, densely dotted, mark=diamond*] table[x=T, y=oth23] {\figdatadir/fig_rmse_hierarchy_a.dat};
+\addlegendentry{Other 2023}
+\nextgroupplot[ylabel={Locked $-$ grouped CV}, xlabel={Period $T$ [s]}, ymin=-0.10, ymax=0.13,
+  legend columns=4, legend style={at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=6pt}},
+  title={(b) All model families}, title style={font=\small, at={(0.02,0.93)}, anchor=north west, fill=white, inner sep=1pt},
+  y tick label style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}]
+\addplot[refGray, line width=0.8pt, forget plot] coordinates {(0.075,0) (13.5,0)};
+\addplot[refGray, only marks, mark=square*, vherr] table[x=x_RidgePhysics, y=RidgePhysics, y error plus=RidgePhysics_hi, y error minus=RidgePhysics_lo] {\figdatadir/fig_rmse_hierarchy_b.dat};
+\addlegendentry{Ridge}
+\addplot[iyiRenk, only marks, mark=*, vherr] table[x=x_XGBoost, y=XGBoost, y error plus=XGBoost_hi, y error minus=XGBoost_lo] {\figdatadir/fig_rmse_hierarchy_b.dat};
+\addlegendentry{XGBoost}
+\addplot[okOrange, only marks, mark=triangle*, vherr] table[x=x_LightGBM, y=LightGBM, y error plus=LightGBM_hi, y error minus=LightGBM_lo] {\figdatadir/fig_rmse_hierarchy_b.dat};
+\addlegendentry{LightGBM}
+\addplot[okGreen, only marks, mark=diamond*, vherr] table[x=x_CatBoost, y=CatBoost, y error plus=CatBoost_hi, y error minus=CatBoost_lo] {\figdatadir/fig_rmse_hierarchy_b.dat};
+\addlegendentry{CatBoost}
+\end{groupplot}
+\end{tikzpicture}

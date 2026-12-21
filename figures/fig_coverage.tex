@@ -1,0 +1,23 @@
+% F7 (round 2) empirical coverage of nominal 90% intervals on the locked set by station group,
+% with 95% two-way (earthquake x station) bootstrap CIs.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=1.3cm}, xmode=log, vhbase, vhperiod, ymin=0.3, ymax=1.05]
+\nextgroupplot[ylabel={Coverage}, legend columns=4,
+  legend style={at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=6pt}},
+  title={(a) Gaussian, development-CV $\sigma$}, title style={font=\small, at={(0.02,0.04)}, anchor=south west, fill=white, inner sep=1pt}]
+\addplot[refGray, densely dashed, line width=1.0pt] coordinates {(0.075,0.9) (13.5,0.9)};
+\addlegendentry{Nominal}
+\addplot[black, mark=*, line width=1.8pt, vherr] table[x=x_all, y=gauss_all, y error plus=gauss_all_hi, y error minus=gauss_all_lo] {\figdatadir/fig_coverage.dat};
+\addlegendentry{All}
+\addplot[iyiRenk, dashed, mark=square*, vherr] table[x=x_seen, y=gauss_seen, y error plus=gauss_seen_hi, y error minus=gauss_seen_lo] {\figdatadir/fig_coverage.dat};
+\addlegendentry{Seen stations}
+\addplot[kotuRenk, dashed, mark=triangle*, vherr] table[x=x_unseen, y=gauss_unseen, y error plus=gauss_unseen_hi, y error minus=gauss_unseen_lo] {\figdatadir/fig_coverage.dat};
+\addlegendentry{Unseen stations}
+\nextgroupplot[ylabel={Coverage}, xlabel={Period $T$ [s]},
+  title={(b) Conformalised quantile regression}, title style={font=\small, at={(0.02,0.04)}, anchor=south west, fill=white, inner sep=1pt}]
+\addplot[refGray, densely dashed, line width=1.0pt] coordinates {(0.075,0.9) (13.5,0.9)};
+\addplot[black, mark=*, line width=1.8pt, vherr] table[x=x_all, y=cqr_all, y error plus=cqr_all_hi, y error minus=cqr_all_lo] {\figdatadir/fig_coverage.dat};
+\addplot[iyiRenk, dashed, mark=square*, vherr] table[x=x_seen, y=cqr_seen, y error plus=cqr_seen_hi, y error minus=cqr_seen_lo] {\figdatadir/fig_coverage.dat};
+\addplot[kotuRenk, dashed, mark=triangle*, vherr] table[x=x_unseen, y=cqr_unseen, y error plus=cqr_unseen_hi, y error minus=cqr_unseen_lo] {\figdatadir/fig_coverage.dat};
+\end{groupplot}
+\end{tikzpicture}

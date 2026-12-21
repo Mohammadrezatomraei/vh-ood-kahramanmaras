@@ -1,0 +1,7 @@
+descriptor_set,features,n_dev_stations,n_distinct_combos,n_stations_unique,share_unique,mean_stations_per_combo,n_unseen_locked_stations,n_unseen_matching_a_dev_station
+vs30_elev,Vs30+Stat_Elevation,926,890,855,0.9233261339092873,1.079913606911447,19,0
+vs30,Vs30,926,464,238,0.2570194384449244,2.9719222462203025,19,16
+elev,Stat_Elevation,926,570,382,0.41252699784017277,2.7559395248380127,19,4
+vs30_cell05,Vs30+cell_lat+cell_lon,926,870,817,0.8822894168466523,1.1274298056155507,19,1
+vs30_province,Vs30+province_code,926,850,781,0.8434125269978402,1.1792656587473003,19,5
+vs30_elev_rhyp,Vs30+Stat_Elevation+Rhyp,926,922,918,0.9913606911447084,1.0086393088552916,19,0

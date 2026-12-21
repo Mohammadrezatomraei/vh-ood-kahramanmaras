@@ -1,0 +1,77 @@
+check,ours,ref,abs_diff,tol,ok,detail
+candidates_equal_s01_T0.1_RidgePhysics,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.1_XGBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.1_LightGBM,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.1_CatBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+s01_best_config_T0.1,1.0,1.0,0.0,0.0,True,XGBoost cid 4
+fixed_selection_oof_rmse_T0.1,0.3198964308125934,0.3198964308125934,0.0,1e-09,True,
+fixed_selection_oof_maxabs_T0.1,0.0,0.0,0.0,1e-06,True,
+reduced_grid_winner_oof_rmse_T0.1,0.3198964308125934,0.3198964308125934,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T0.1_RidgePhysics,0.0,0.0,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T0.1_XGBoost,0.0,0.0,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T0.1_CatBoost,0.0,0.0,0.0,1e-09,True,
+decomposition_identity_T0.1,0.0,0.0,0.0,1e-12,True,
+candidates_equal_s01_T0.2_RidgePhysics,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.2_XGBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.2_LightGBM,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.2_CatBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+s01_best_config_T0.2,1.0,1.0,0.0,0.0,True,LightGBM cid 22
+fixed_selection_oof_rmse_T0.2,0.3067024080753618,0.3067024080753618,0.0,1e-09,True,
+fixed_selection_oof_maxabs_T0.2,0.0,0.0,0.0,1e-06,True,
+reduced_grid_winner_oof_rmse_T0.2,0.3085104999053154,0.3085104999053154,0.0,1e-09,True,
+decomposition_identity_T0.2,0.0,0.0,0.0,1e-12,True,
+candidates_equal_s01_T0.5_RidgePhysics,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.5_XGBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.5_LightGBM,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T0.5_CatBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+s01_best_config_T0.5,1.0,1.0,0.0,0.0,True,XGBoost cid 22
+fixed_selection_oof_rmse_T0.5,0.31118534699011724,0.31118534699011724,0.0,1e-09,True,
+fixed_selection_oof_maxabs_T0.5,0.0,0.0,0.0,1e-06,True,
+reduced_grid_winner_oof_rmse_T0.5,0.3127735456060533,0.3127735456060533,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T0.5_RidgePhysics,0.0,0.0,0.0,1e-09,True,
+decomposition_identity_T0.5,0.0,0.0,0.0,1e-12,True,
+candidates_equal_s01_T1_RidgePhysics,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T1_XGBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T1_LightGBM,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T1_CatBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+s01_best_config_T1,1.0,1.0,0.0,0.0,True,XGBoost cid 2
+fixed_selection_oof_rmse_T1,0.3199109070720864,0.3199109070720864,0.0,1e-09,True,
+fixed_selection_oof_maxabs_T1,0.0,0.0,0.0,1e-06,True,
+reduced_grid_winner_oof_rmse_T1,0.3199109070720864,0.3199109070720864,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T1_XGBoost,0.0,0.0,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T1_CatBoost,0.0,0.0,0.0,1e-09,True,
+decomposition_identity_T1,0.0,0.0,0.0,1e-12,True,
+candidates_equal_s01_T2_RidgePhysics,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T2_XGBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T2_LightGBM,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T2_CatBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+s01_best_config_T2,1.0,1.0,0.0,0.0,True,XGBoost cid 0
+fixed_selection_oof_rmse_T2,0.35530145316906636,0.35530145316906636,0.0,1e-09,True,
+fixed_selection_oof_maxabs_T2,0.0,0.0,0.0,1e-06,True,
+reduced_grid_winner_oof_rmse_T2,0.35530145316906636,0.35530145316906636,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T2_RidgePhysics,0.0,0.0,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T2_XGBoost,0.0,0.0,0.0,1e-09,True,
+decomposition_identity_T2,0.0,0.0,0.0,1e-12,True,
+candidates_equal_s01_T5_RidgePhysics,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T5_XGBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T5_LightGBM,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T5_CatBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+s01_best_config_T5,1.0,1.0,0.0,0.0,True,XGBoost cid 2
+fixed_selection_oof_rmse_T5,0.437515899692668,0.437515899692668,0.0,1e-09,True,
+fixed_selection_oof_maxabs_T5,0.0,0.0,0.0,1e-06,True,
+reduced_grid_winner_oof_rmse_T5,0.437515899692668,0.437515899692668,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T5_XGBoost,0.0,0.0,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T5_CatBoost,0.0,0.0,0.0,1e-09,True,
+decomposition_identity_T5,0.0,0.0,0.0,1e-12,True,
+candidates_equal_s01_T10_RidgePhysics,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T10_XGBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T10_LightGBM,1.0,1.0,0.0,0.0,True,mismatching ids []
+candidates_equal_s01_T10_CatBoost,1.0,1.0,0.0,0.0,True,mismatching ids []
+s01_best_config_T10,1.0,1.0,0.0,0.0,True,RidgePhysics cid 6
+fixed_selection_oof_rmse_T10,0.5297919189981863,0.5297919189981863,0.0,1e-09,True,
+fixed_selection_oof_maxabs_T10,0.0,0.0,0.0,1e-06,True,
+reduced_grid_winner_oof_rmse_T10,0.5297919189981863,0.5297919189981863,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T10_RidgePhysics,0.0,0.0,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T10_XGBoost,0.0,0.0,0.0,1e-09,True,
+full_dev_refit_equals_s01_locked_T10_LightGBM,0.0,0.0,0.0,1e-09,True,
+decomposition_identity_T10,0.0,0.0,0.0,1e-12,True,

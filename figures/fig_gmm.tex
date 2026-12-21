@@ -1,0 +1,38 @@
+% F6 (round 2) locked RMSE: CV-selected ML model vs empirical V/H GMMs and fixed baselines.
+% (a) all locked records, GMMs as published; (b) common GMM applicability domain, GMMs with mixed-effects calibration.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=1.4cm}, xmode=log, vhbase, vhperiod, ymin=0.32, ymax=0.66, unbounded coords=jump]
+\nextgroupplot[ylabel={Locked RMSE}, legend columns=4, legend cell align=left,
+  legend style={at={(0.5,1.03)}, anchor=south, /tikz/every even column/.append style={column sep=4pt}},
+  title={(a) All locked records, GMMs as published}, title style={font=\small, at={(0.02,0.95)}, anchor=north west, fill=white, inner sep=1pt}]
+\addplot[name path=lo, draw=none, forget plot] table[x=T, y=ml_lo] {\figdatadir/fig_gmm.dat};
+\addplot[name path=hi, draw=none, forget plot] table[x=T, y=ml_hi] {\figdatadir/fig_gmm.dat};
+\addplot[iyiRenk!25, forget plot] fill between[of=lo and hi];
+\addplot[iyiRenk, mark=*, line width=1.8pt] table[x=T, y=ml] {\figdatadir/fig_gmm.dat};
+\addlegendentry{ML}
+\addplot[okOrange, dashed, mark=square*] table[x=T, y=BC16_raw] {\figdatadir/fig_gmm.dat};
+\addlegendentry{BC16}
+\addplot[okPurple, dashed, mark=diamond*] table[x=T, y=SBSA16_raw] {\figdatadir/fig_gmm.dat};
+\addlegendentry{SBSA16}
+\addplot[okGreen, dashed, mark=triangle*] table[x=T, y=GA11_raw] {\figdatadir/fig_gmm.dat};
+\addlegendentry{GA11}
+\addplot[okVerm, dashed, mark=pentagon*] table[x=T, y=ZEA18_raw] {\figdatadir/fig_gmm.dat};
+\addlegendentry{ZEA18}
+\addplot[black, densely dotted, mark=o] table[x=T, y=const] {\figdatadir/fig_gmm.dat};
+\addlegendentry{Constant}
+\addplot[refGray, dashdotted, mark=x] table[x=T, y=two3] {\figdatadir/fig_gmm.dat};
+\addlegendentry{V/H $=2/3$}
+\addplot[kotuRenk, loosely dashed, mark=star] table[x=T, y=tbdy05] {\figdatadir/fig_gmm.dat};
+\addlegendentry{TBDY-2018, $T_B=0.5$\,s (off scale at 0.5--3\,s)}
+\nextgroupplot[ylabel={Locked RMSE}, xlabel={Period $T$ [s]},
+  title={(b) Common domain, mixed-effects calibration}, title style={font=\small, at={(0.02,0.95)}, anchor=north west, fill=white, inner sep=1pt}]
+\addplot[iyiRenk, mark=*, line width=1.8pt] table[x=T, y=cd_ml] {\figdatadir/fig_gmm.dat};
+\addplot[okOrange, dashed, mark=square*] table[x=T, y=cd_BC16_mixed] {\figdatadir/fig_gmm.dat};
+\addplot[okPurple, dashed, mark=diamond*] table[x=T, y=cd_SBSA16_mixed] {\figdatadir/fig_gmm.dat};
+\addplot[okGreen, dashed, mark=triangle*] table[x=T, y=cd_GA11_mixed] {\figdatadir/fig_gmm.dat};
+\addplot[okVerm, dashed, mark=pentagon*] table[x=T, y=cd_ZEA18_mixed] {\figdatadir/fig_gmm.dat};
+\addplot[black, densely dotted, mark=o] table[x=T, y=cd_const] {\figdatadir/fig_gmm.dat};
+\addplot[refGray, dashdotted, mark=x] table[x=T, y=cd_two3] {\figdatadir/fig_gmm.dat};
+\addplot[kotuRenk, loosely dashed, mark=star] table[x=T, y=cd_tbdy05] {\figdatadir/fig_gmm.dat};
+\end{groupplot}
+\end{tikzpicture}

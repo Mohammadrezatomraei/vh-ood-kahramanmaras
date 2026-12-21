@@ -1,0 +1,24 @@
+% NOTE: every axis using vhperiod must also set xmode=log in its own options (pgfplots forbids xmode in styles here).
+% Shared pgfplots style for all figures (input once in the preamble after pgfplots/tikz).
+% Requires: \usepackage{pgfplots,pgfplotstable}\pgfplotsset{compat=1.17}
+%           \usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}\usepgfplotslibrary{groupplots}
+\providecommand{\figdatadir}{figures/data}
+\definecolor{iyiRenk}{RGB}{0,84,159}
+\definecolor{kotuRenk}{RGB}{178,24,43}
+\definecolor{okOrange}{RGB}{230,159,0}
+\definecolor{okSky}{RGB}{86,180,233}
+\definecolor{okGreen}{RGB}{0,158,115}
+\definecolor{okVerm}{RGB}{213,94,0}
+\definecolor{okPurple}{RGB}{204,121,167}
+\definecolor{refGray}{RGB}{110,110,110}
+\pgfplotsset{
+  vhperiod/.style={xmin=0.075, xmax=13.5,
+    xtick={0.1,0.2,0.5,1,2,5,10}, xticklabels={0.1,0.2,0.5,1,2,5,10},
+    minor xtick={}},
+  vhbase/.style={width=\linewidth, height=5.2cm, grid=major, grid style={gray!20},
+    tick label style={font=\footnotesize}, label style={font=\small},
+    legend style={font=\footnotesize, draw=none, fill=none},
+    every axis plot/.append style={line width=1.4pt, mark size=1.6pt},
+    y tick label style={/pgf/number format/fixed, /pgf/number format/precision=2}},
+  vherr/.style={error bars/.cd, y dir=both, y explicit, error bar style={line width=0.8pt, solid}, error mark options={rotate=90, mark size=2pt}},
+}
