@@ -7,3 +7,7 @@ results/stamps/
 code/oq_verif_data/
 *_smoke.*
 *_preflight.*
+evidence/tables/_preview/*.log
+evidence/tables/_preview/*.aux
+evidence/tables/_preview/*.out
+models/**/tmp_*

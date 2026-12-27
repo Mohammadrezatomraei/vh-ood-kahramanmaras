@@ -1,6 +1,6 @@
 # Chronologically held-out test of ML V/H models on the 2023 Kahramanmaraş sequence
 
-Analysis code, result tables and figure sources for the article
+Analysis code, trained models, result tables and figure sources for the article
 
 > Najaftomaraei, M. *Implicit station identification and a chronologically held-out test of
 > machine-learning V/H spectral-ratio models on the 2023 Kahramanmaraş sequence.* Submitted to *Earthquake Spectra*.
@@ -45,17 +45,46 @@ Steps and dependencies are documented at the top of `code/run_all.py`. All rando
 A full run takes several hours on a desktop CPU; large intermediate files go to `results/cache/` and
 `results/preds/` (not tracked).
 
+## Trained models
+
+`models/` holds the final models, fitted on all 1976-2022 development records, in native formats (no pickles):
+
+| Folder | Models | Format |
+|---|---|---|
+| `models/core/` | ridge baseline (1 fit) and XGBoost, LightGBM, CatBoost (seeds 0-2) at each of 7 periods: 70 models | `.json`, `.ubj`, `.txt`, `.cbm` |
+| `models/rich/` | LightGBM with the richer predictors, 7 periods x 3 seeds: 21 models | `.txt` |
+| `models/joint/` | period-conditioned LightGBM, 3 seeds: 3 models | `.txt` |
+
+The CV-selected family of each period is in `results/A_selected.csv`. `models/manifest.csv` lists hyperparameters,
+SHA-256 checksums, scores on the 2023 records, and the difference of each file from the original run.
+Fold models of the cross-validation schemes and the refits of the sensitivity analyses are not stored; the code
+regenerates them with fixed seeds.
+
+```bash
+python code/s21_export_models.py --verify   # score the shipped models on SMD-TR and compare with results/
+python code/s21_export_models.py            # refit any missing model file
+```
+
+Models predict ln(V/H). Predictor columns, in order: `Mag, Depth, Rhyp (km), Vs30 (m/s), Stat_Elevation (m)`
+(`CORE` in `code/common.py`; `RICH` for the richer set; `CORE + lnT` for the joint model).
+`load_predict` in `code/s21_export_models.py` reads every format.
+
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `code/` | experiment steps `s01`–`s20`, shared definitions (`common.py`: partitions, target, features, metrics), mixed-effects REML (`mixed.py`) |
+| `code/` | experiment steps `s01`–`s20`, model export `s21`, shared definitions (`common.py`: partitions, target, features, metrics), mixed-effects REML (`mixed.py`) |
+| `models/` | trained models and their manifest (see above) |
 | `results/` | result tables of the full run (CSV/JSON) used for every number in the article |
 | `evidence/` | `evidence.json` (ledger linking reported numbers to result files) and generated LaTeX tables |
 | `figures/` | pgfplots/TikZ figure sources (`*.tex`), their data (`figures/data/`) and generating scripts (`figures/scripts/`) |
 
 The map relief (`figures/data/fig_map_relief.png`) is derived from the Global Multi-Resolution Topography
 synthesis (Ryan et al. 2009, doi:10.1029/2008GC002332).
+
+## Citation
+
+Cite the article and the archived release (`CITATION.cff`; DOI on the release page).
 
 ## License
 

@@ -8,5 +8,5 @@ scipy==1.18.1
 statsmodels==0.15.0
 matplotlib==3.11.2
 shap==0.54.1
-joblib
+joblib==1.6.0
 # The empirical V/H benchmark (code/oq_vh.py) runs in a separate environment with openquake.engine 3.26.2.

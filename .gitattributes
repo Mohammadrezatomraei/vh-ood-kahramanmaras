@@ -1,0 +1,2 @@
+# keep model checksums valid: no line-ending conversion
+models/** -text
