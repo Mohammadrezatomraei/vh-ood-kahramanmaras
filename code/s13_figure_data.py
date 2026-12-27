@@ -1,4 +1,4 @@
-"""Round 2, referee item 16: data for the map, residual-trend and spectra figures (pgfplots reads the CSVs).
+"""Round 2: data for the map, residual-trend and spectra figures (pgfplots reads the CSVs).
 
   L_map_events      K-seq earthquakes (lat, lon, M, depth, time, mainshock flag, n records)
   L_map_stations    K-seq stations per period: seen/unseen, proxy Vs30 flag, n, station-mean total and

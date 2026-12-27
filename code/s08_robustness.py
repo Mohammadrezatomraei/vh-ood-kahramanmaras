@@ -11,7 +11,7 @@ Variants (train on dev, evaluate dev grouped-CV OOF, K-seq, other-2023; K-seq al
   strict_period    train and test only on records with T <= 0.8 * Usable_Period (stricter rule)
 For the two subset variants the base model is also scored on the same subset (eval_set column),
 so comparisons are like-for-like. Seed variability: base with 10 seeds.
-Round 2 (referee item 10): per-record predictions of every variant for the main seeds are stored in
+Round 2: per-record predictions of every variant for the main seeds are stored in
 preds/G_T{T}{tag}.csv.gz (pred_<variant>_s<seed>; dev rows = grouped-CV OOF, test rows = refit on dev;
 NaN where a record is outside the variant's evaluation set) for paired bootstraps in s11. Nothing else
 changes.

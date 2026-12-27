@@ -1,4 +1,4 @@
-"""Round 3 (referee round 2: K2, K3, O1, O7): post-processing of STORED predictions. No model is refitted.
+"""Round 3: post-processing of STORED predictions. No model is refitted.
 
 Inputs: preds/A_T* (s01: grouped-CV OOF on dev, refit-on-dev predictions on kseq/oth23), preds/H_T* (s09:
 station-grouped CV OOF), A_selected, A_summary, I_contrasts / I_unseen_summary / I_site_transfer (s10),

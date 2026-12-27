@@ -1,4 +1,4 @@
-"""Round 4, E1 (external reviewer major 1 / essential 1): NESTED earthquake-grouped CV.
+"""Round 4, E1: NESTED earthquake-grouped CV.
 
 Per period T (dev = pre-2023 records usable at T):
   outer  = the 5 s01 GroupKFold(EQID) folds (identical to s01);

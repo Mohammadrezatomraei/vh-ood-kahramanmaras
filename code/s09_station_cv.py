@@ -1,4 +1,4 @@
-"""Round 2, referee item 1: does event-grouped CV leak stations?
+"""Round 2: does event-grouped CV leak stations?
 
 Per period, for the CV-selected model, LightGBM and RidgePhysics (round-1 best configurations from
 A_best_configs.json, seed 0, NO re-tuning):

@@ -18,7 +18,7 @@ E (pre-registered expectations, written before the full run; see kuyruk/vh_ood.b
   E6 unseen-station RMSE > seen-station RMSE at 1 s
   E7 selected ML model K-seq RMSE <= best raw empirical V/H GMM K-seq RMSE at 1 s
   E8 K-seq bias of the selected model is positive at 5 s (draft: +0.117)
-Round 2 (revision, referee round 1; P checks in round2_checks(), E9-E15 pre-registered in
+Round 2 (P checks in round2_checks(), E9-E15 pre-registered in
 kuyruk/vh_ood-rev.beklenti.json BEFORE the revision full run; all E9-E15 non-blocking):
   P  s02/s05/s08 re-runs reproduce the round-1 CSVs exactly (results/round1_snapshot; smoke: smoke_baseline)
   P  stored predictions / intervals reproduce the step's own metrics (A2_rich, G, D)
@@ -37,7 +37,7 @@ kuyruk/vh_ood-rev.beklenti.json BEFORE the revision full run; all E9-E15 non-blo
   E13 LightGBM phiS2S ratio K-seq/dev Wald CI lower bound > 1 at 1 s (round-1 point estimate 2.3x)
   E14 selected ML beats every GMM version on K-seq in the common domain at 1 s (round-1 E7 analogue)
   E15 constant and 2/3-rule baselines worse than the selected ML model on K-seq at 0.1-5 s
-Round 3 (referee round 2: K2, K3, O1, O7; s14_rev3_stats, post-processing only; round3_checks()):
+Round 3 (s14_rev3_stats, post-processing only; round3_checks()):
   P  [FAIL] s14 stamp rc=0; every M_repro_checks row ok (gap estimate + two-way CI = I_contrasts exactly; 3-seed gap =
      A_selected; selected-model dS2S = C_site_terms; site correction = I_site_transfer; unseen RMSE = A_diagnostics;
      station-CV RMSE = H_cv_schemes; unseen-station counts/sign test = I_unseen_summary; T3 event CIs =
@@ -50,7 +50,7 @@ Round 3 (referee round 2: K2, K3, O1, O7; s14_rev3_stats, post-processing only; 
   E18 ridge - selected-GBDT locked seen-station RMSE > 0 at 1 s (GBDT better at known stations)
   E19 ridge with its dS2S - selected GBDT raw <= 0 at 1 s, locked seen (explicit = implicit terms; ledger 0.338 vs 0.348)
   E20 median unseen-station mean residual > median seen-station mean residual at 5 s (O1)
-Round 4 (external reviewer; s15-s18; round4_checks(); each block runs only if that step's stamp exists, because
+Round 4 (s15-s18; round4_checks(); each block runs only if that step's stamp exists, because
 the round-4 steps are split over two queues vh_ood-r4a (s17, s18) and vh_ood-r4b (s15, s16)):
   P  [FAIL] stamp rc=0; every blocking row of N/O/Q/R_repro_checks ok (s15: candidates = s01 log, fixed s01 selection
      in the outer folds = s01 OOF, reduced-grid winner OOF = log, decomposition identity; s16: event-tuned config =
@@ -70,19 +70,19 @@ the round-4 steps are split over two queues vh_ood-r4a (s17, s18) and vh_ood-r4b
   E28 elevation -> 0.5 deg cell: station-CV RMSE <= base at 1 s
   E29 replicate SD of station - event CV difference <= 0.01 at every period and its minimum > 0.05 at 1 s
       (selected model, GBDT-selected periods)
-Round 5 (internal referee round 3, notes/hakem-tur3.md C1c / C2c / C4a; s19_c1c2c4_stats, stored predictions only;
+Round 5 (s19_c1c2c4_stats, stored predictions only;
 round5_checks(), runs only if the s19 stamp exists):
   P  [FAIL] stamp rc=0; every blocking V_repro_checks row ok (selected gap + two-way and event CI = I_contrasts exactly;
      ridge event CI = A_bootstrap; ablated LightGBM RMSEs = H_ablation; ridge/GBDT dS2S = M_site_terms; ridge - GBDT
      station-history rows = M_station_history from the same draws; FF counts / RMSEs / d_rmse = Q_subset_*; FD_flag-0
      events = the Mw >= 7.5 events); outputs finite; all gap replicates valid; no contrast identically zero (plasebo);
      ablated dS2S REML converged at every period and its terms not all zero
-  E30-E33 pre-registered on 2026-12-10 BEFORE the first s19 run (from the round-3 ledger values and the referee's
-  arithmetic in hakem-tur3.md C1/C2/C4), non-blocking:
+  E30-E33 pre-registered on 2026-12-10 BEFORE the first s19 run (from the round-3 ledger values and hand
+  arithmetic), non-blocking:
   E30 ridge gap < selected-GBDT gap at 0.1, 0.2, 0.5 and 1 s (ledger: ridge -0.020..+0.013 vs XGB/LGBM +0.034..+0.053)
   E31 |RMSE(ridge) - RMSE(ablated LightGBM)| in station-grouped CV <= 0.015 at 0.1-2 s (T12b 0.441/0.423/0.438/0.429/0.437
       vs ridge 0.440/-/0.427/0.422/0.430)
-  E32 ablated LightGBM + its dS2S - XGBoost + its dS2S <= 0 at 0.1 s on seen locked stations (referee arithmetic
+  E32 ablated LightGBM + its dS2S - XGBoost + its dS2S <= 0 at 0.1 s on seen locked stations (hand arithmetic
       ~0.327 vs ~0.337)
   E33 mechanism active: median |ln(Rrup/Rhyp)| AND median |pred(FF-Rrup) - pred(FF-Rhyp)| (selected role) larger on the
       mainshock (FD_flag 0) than on the aftershock (FD_flag 1) locked records at every period

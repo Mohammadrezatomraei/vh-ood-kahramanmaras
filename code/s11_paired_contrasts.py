@@ -1,4 +1,4 @@
-"""Round 2, referee items 7 and 10: paired bootstrap CIs for the T6 (joint / rich vs core LightGBM)
+"""Round 2: paired bootstrap CIs for the T6 (joint / rich vs core LightGBM)
 and T8 (robustness variants vs base) contrasts, and rich-field missingness.
 
 No model is refitted. Inputs: preds/A_T* (s01 core LightGBM, seeds), preds/A2_rich_T*, preds/A2_joint

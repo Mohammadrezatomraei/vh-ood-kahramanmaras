@@ -1,4 +1,4 @@
-"""F11 data (round 2, referee item 16): standard residual diagnostics of the CV-selected model.
+"""F11 data (round 2): standard residual diagnostics of the CV-selected model.
 (a) between-event terms dB vs M: locked sequence at 0.2, 1 and 5 s, development OOF at 1 s;
 (b, c) within-event residuals (r - c - dB) vs R_hyp and V_S30 at 1 s: development (seen stations), locked seen,
 locked unseen. Binned mean +/- 1 SE; bins with n < 3 are exported separately (plotted as open markers, no bar).

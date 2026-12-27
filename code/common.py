@@ -324,7 +324,7 @@ def grouped_folds(groups, k=5):
 
 
 def station_folds(stations, k=5):
-    """GroupKFold(k) by station (round 2, referee item 1a)."""
+    """GroupKFold(k) by station (round 2)."""
     return grouped_folds(stations, k)
 
 

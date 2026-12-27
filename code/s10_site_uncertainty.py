@@ -1,4 +1,4 @@
-"""Round 2: site terms, mainshock terms and station-aware uncertainty (referee items 2, 3, 5, 6, 14, 17).
+"""Round 2: site terms, mainshock terms and station-aware uncertainty.
 
 No model is refitted. Inputs: preds/A_T* (s01, seed-0 predictions), preds/H_T* (s09 ablation
 LightGBM noelev_vs30bin), preds/D_T* (s05 interval bounds), A_bootstrap, C_site_correction, D_calibration.

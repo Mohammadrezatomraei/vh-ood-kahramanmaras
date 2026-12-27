@@ -6,7 +6,7 @@ the period-specific LightGBM of s01.
 Rich model: per-period LightGBM on CORE + RJB, Rrup, Ztor, SoF, f0, Z1, Slope, Vs30_Flag with
 native missing-value handling (NaN) and categorical SoF/Slope; same tuning protocol.
 
-Round 2 (referee items 7, 10; backward compatible, round-1 metrics unchanged):
+Round 2 (backward compatible, round-1 metrics unchanged):
   * per-record predictions are stored: preds/A2_joint{tag}.csv.gz (dev grouped-CV OOF + test, all 7
     periods, every seed) and preds/A2_rich_T{T}{tag}.csv.gz;
   * rich-model TreeSHAP (seed-0 dev refit; dev subsample 5,000 as in s06, K-seq, other-2023) and

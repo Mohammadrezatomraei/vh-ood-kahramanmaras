@@ -1,4 +1,4 @@
-"""Round 2, referee items 9 and 18: empirical V/H GMMs scored within a common applicability domain,
+"""Round 2: empirical V/H GMMs scored within a common applicability domain,
 on Mw-only records and by magnitude stratum, with event-weighted / mixed-effects calibration, against the
 selected ML model and practice baselines (constant, 2/3 rule, TBDY-2018).
 

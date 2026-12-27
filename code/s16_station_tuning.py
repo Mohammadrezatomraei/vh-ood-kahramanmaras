@@ -1,4 +1,4 @@
-"""Round 4, E2 (external reviewer major 3 / essential 2): RE-TUNING under station-held-out objectives.
+"""Round 4, E2: RE-TUNING under station-held-out objectives.
 
 Per period T and family (XGBoost, LightGBM, CatBoost, RidgePhysics):
   candidates  the s01 winner + the first K-1 (default K = 15) other s01 random-search candidates (same sampler
@@ -11,7 +11,7 @@ Per period T and family (XGBoost, LightGBM, CatBoost, RidgePhysics):
   evaluation  each tuned configuration (distinct ones fitted once) under event CV, station CV and FULL double CV
               (all 25 cells, as s09), refit on all dev (seed 0) -> locked K-seq (all / seen / unseen stations)
               and other-2023 => the 3 x 3 (tuned-under x evaluated-under) matrix + locked columns.
-Deployment objectives (reviewer): new earthquake / known station = event CV; known earthquake / new station
+Deployment objectives: new earthquake / known station = event CV; known earthquake / new station
 = station CV (diagnostic); new earthquake / new station = double CV (primary for the ridge-vs-GBDT question).
 Contrasts (paired two-way bootstrap; dev and locked resampled separately; locked stations stratified by
 seen/unseen): RMSE(ridge tuned X) - RMSE(GBDT tuned X) for each GBDT and for the best GBDT under X; re-tuning

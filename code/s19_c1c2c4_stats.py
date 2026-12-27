@@ -1,4 +1,4 @@
-"""Round 5 (internal referee round 3, notes/hakem-tur3.md C1(c), C2(c), C4(a)): post-processing of STORED predictions.
+"""Round 5: post-processing of STORED predictions.
 No model is refitted. The only new estimation is the dev REML station terms (dS2S) of the ablated LightGBM.
 
 Inputs: preds/A_T* (s01: dev grouped-CV OOF + refit-on-dev locked predictions), preds/H_T* (s09: station-CV OOF of
@@ -21,7 +21,7 @@ raw Metadata.csv (FD_flag, as s17).
                                                      stations stratified unseen / seen-at-T / seen-only-at-other-T)
                        (iii) locked_seen_dS2S        ridge - ablated, both minus their OWN pre-2023 dS2S (dev REML on the
                                                      model's dev event-CV OOF residuals, as s14 sthist); ablated+terms -
-                                                     each GBDT+terms (XGBoost = the reviewer's comparison)
+                                                     each GBDT+terms (XGBoost = reference comparison)
                        (iv)  locked_seen_raw         ridge - ablated, no terms (context)
                        Reproduction: ridge - GBDT rows of M_station_history are recomputed from the same draws.
        V_site_terms    dS2S of the ablated LightGBM (dev REML) with its variance components.

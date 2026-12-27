@@ -1,4 +1,4 @@
-"""F12 data (round 2, referee items 16 and 31): observed ln(V/H) spectrum of one near-fault record of each mainshock
+"""F12 data (round 2): observed ln(V/H) spectrum of one near-fault record of each mainshock
 (smallest R_JB; first WFID among ties), the CV-selected ML model at its 7 periods (seed 0), the four empirical
 V/H GMMs on a dense period grid (OpenQuake), the 2/3 rule and the TBDY-2018 design-spectrum ratio for T_B = 0.5 s.
 Source: results/L_spectra.csv (round-2 full run). The other four example records stay in the CSV / ledger (spec.*)."""

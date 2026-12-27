@@ -1,4 +1,4 @@
-"""F10 data (round 2, referee item 16): K-sequence epicentres and recording stations (seen / unseen before 2023),
+"""F10 data (round 2): K-sequence epicentres and recording stations (seen / unseen before 2023),
 and the station-mean within-event residual of the CV-selected model at 5 s.
 Sources: results/L_map_events.csv, results/L_map_stations.csv (round-2 full run).
 NO basemap: coastline, borders and rupture traces are not available offline; the author must supply them

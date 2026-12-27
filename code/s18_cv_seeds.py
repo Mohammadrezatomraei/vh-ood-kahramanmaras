@@ -1,4 +1,4 @@
-"""Round 4, E4 (external reviewer major 9): fitting-seed and fold-seed replication of the CV-scheme comparison.
+"""Round 4, E4: fitting-seed and fold-seed replication of the CV-scheme comparison.
 
 Per period, for the CV-selected model, RidgePhysics and (where ridge is selected) the best GBDT by s01 grouped-CV
 RMSE, s01 best configurations (no re-tuning):

@@ -9,7 +9,7 @@ Methods (nominal 68 % and 90 %):
   cqr                : conformalised quantile regression on the qlgbm dev OOF quantiles
 Dev OOF residuals come from GroupKFold by EQID, so every dev conformity score is out-of-event.
 Coverage and mean width reported on dev (OOF), K-seq and other-2023, by station group.
-Round 2 (referee item 17): the per-record interval bounds are also stored in
+Round 2: the per-record interval bounds are also stored in
 preds/D_T{T}{tag}.csv.gz (columns lo_<method>_<level>, hi_<method>_<level>) so that coverage CIs can
 be bootstrapped in s10; nothing else changes.
 """

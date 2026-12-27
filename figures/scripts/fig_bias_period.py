@@ -1,6 +1,6 @@
 """F3 data: locked mean residual (bias) by period, all records (3-seed mean) and by station group (seed 0).
 
-Error bars (round 3, referee round 2 O7: plot two-way intervals where they exist):
+Error bars (round 3: plot two-way intervals where they exist):
   all records    -> 95% TWO-WAY (earthquake x station, pigeonhole) bootstrap of the seed-0 model
                     (I_contrasts.csv quantity kseq_bias, seen_def global = ledger con2.T*.<sel>.global.kseq_bias);
                     the bar ends at the two-way CI bounds, as the round-1 bar ended at the seed-0 event-bootstrap bounds.

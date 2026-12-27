@@ -1,4 +1,4 @@
-"""F9 data (round 2, referee item 1): RMSE of the CV-selected model under earthquake-grouped, station-grouped,
+"""F9 data (round 2): RMSE of the CV-selected model under earthquake-grouped, station-grouped,
 earthquake x station and size-matched control CV versus the locked RMSE (seed 0), and the station-minus-earthquake
 CV difference for the selected model, LightGBM and Ridge with two-way bootstrap CIs.
 Sources: results/H_cv_schemes.csv, results/H_gap_decomposition.csv (round-2 full run)."""

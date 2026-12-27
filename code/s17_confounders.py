@@ -1,4 +1,4 @@
-"""Round 4, E3 (external reviewer majors 4, 5, 6; essential 3): shift CONFOUNDERS of the locked gap.
+"""Round 4, E3: shift CONFOUNDERS of the locked gap.
 
 (a)/(b) Subset arms (per period; every arm re-tuned and refitted on its own dev records):
   full_ref  all records, CORE predictors                         (reference; must reproduce s01, FAIL check)

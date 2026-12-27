@@ -11,7 +11,7 @@ Usage (from anywhere):
 Steps s02..s08 depend on s01 outputs (selected models, best configs, predictions).
 Round-2 steps: s09 (station CV, needs s01), s10 (needs s01, s04, s05 intervals, s09 preds), s11 (needs s02 and
 s08 stored preds), s12 (needs s03 cache), s13 (needs s04, s07).
-Round-4 steps (external reviewer; queues vh_ood-r4a = s17,s18 and vh_ood-r4b = s15,s16): s15 nested CV, s16 station
+Round-4 steps (queues vh_ood-r4a = s17,s18 and vh_ood-r4b = s15,s16): s15 nested CV, s16 station
 tuning, s17 confounders, s18 CV seeds; all need s01 outputs, s16-s18 also s09 predictions.
 Round-5 step: s19 (post-processing of stored s01/s09/s17 preds; needs s14 outputs/cache for the reproduction checks).
 Round-3 step: s14 (post-processing of stored s01/s09 preds; needs s01, s04, s09, s10 outputs and, for the full run,
@@ -45,10 +45,10 @@ EST_MIN.update({"s01_reproduce": 137, "s02_joint_rich": 63, "s04_mixed_effects":
                 "s13_figure_data": 3})
 # round 3 (post-processing only): 28 dev REML fits (4 models x 7 periods) at VH_NJOBS=4 + bootstraps; smoke 84 s
 EST_MIN.update({"s14_rev3_stats": 12})
-# round 4 (external reviewer), VH_NJOBS=3: fit counts of each step x cost per full-size-equivalent GBDT fit calibrated on
+# round 4, VH_NJOBS=3: fit counts of each step x cost per full-size-equivalent GBDT fit calibrated on
 # the s01 / s09 full-run stamps (12-17 CPU-s at 4 workers) - see notes/eksik-kod-uygulama.md (round 4)
 EST_MIN.update({"s15_nested_cv": 250, "s16_station_tuning": 215, "s17_confounders": 170, "s18_cv_seeds": 42})
-# round 5 (internal referee round 3: C1c, C2c, C4a; post-processing of stored preds, 7 new dev REML fits at VH_NJOBS=3)
+# round 5 (post-processing of stored preds, 7 new dev REML fits at VH_NJOBS=3)
 EST_MIN.update({"s19_c1c2c4_stats": 15})
 EST_MIN_REUSE = {"s02_joint_rich": 10}
 

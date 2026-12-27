@@ -1,6 +1,6 @@
 """F4 data: locked RMSE by station group and by shock group (CV-selected model, seed 0).
 
-Error bars (round 3, referee round 2 O7: plot two-way intervals where they exist):
+Error bars (round 3: plot two-way intervals where they exist):
   aftershocks    -> 95% TWO-WAY bootstrap (I_contrasts.csv quantity aftershock_rmse, seen_def global =
                     ledger con2.T*.<sel>.global.aftershock_rmse); same point value as A_diagnostics (asserted).
   seen / unseen  -> 95% earthquake bootstrap (A_diagnostics.csv): no group-level two-way CI was computed
