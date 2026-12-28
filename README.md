@@ -88,4 +88,11 @@ Cite the article and the archived release (`CITATION.cff`; DOI on the release pa
 
 ## License
 
-Code: MIT (see `LICENSE`). Third-party data keep their own licenses.
+Code: MIT (see `LICENSE`).
+
+Database notice: the files in `results/`, `evidence/`, `figures/data/` and `models/` are produced from, and in part
+contain values of, the *Updated Strong-Motion Database of Türkiye (SMD-TR), version 3* (Sandıkkaya et al., DesignSafe-CI,
+PRJ-3950, <https://doi.org/10.17603/ds2-f21x-s189>), which is made available under the Open Data Commons Attribution
+License (ODC-By 1.0): <https://opendatacommons.org/licenses/by/1-0/>. Keep this attribution and notice when reusing them.
+
+Other third-party data keep their own licenses.
