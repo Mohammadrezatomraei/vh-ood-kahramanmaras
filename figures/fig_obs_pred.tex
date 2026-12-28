@@ -1,0 +1,17 @@
+% Observed versus predicted ln(V/H), 2023 records; cells of 0.1 ln units
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2, horizontal sep=1.0cm, vertical sep=1.1cm}, vhbase, height=5.4cm, width=0.475\linewidth, xmin=-2, xmax=0.6, ymin=-2.6, ymax=1.6, colormap={vh}{color=(iyiRenk!15) color=(iyiRenk!60) color=(iyiRenk) color=(black)}, point meta min=0, point meta max=2.5]
+\nextgroupplot[ylabel={Observed $\ln(V/H)$}, title={(a) 0.2 s}, title style={font=\footnotesize, at={(0.02,0.80)}, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\addplot[scatter, only marks, mark=square*, mark size=1.95pt, scatter src=explicit, mark options={line width=0pt}] table[x=pred, y=obs, meta=lc] {\figdatadir/fig_obs_pred_T0.2.dat};
+\addplot[kotuRenk, mark=none, line width=0.9pt] coordinates {(-2.6,-2.6) (0.6,0.6)};
+\nextgroupplot[title={(b) 1 s}, title style={font=\footnotesize, at={(0.02,0.80)}, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\addplot[scatter, only marks, mark=square*, mark size=1.95pt, scatter src=explicit, mark options={line width=0pt}] table[x=pred, y=obs, meta=lc] {\figdatadir/fig_obs_pred_T1.dat};
+\addplot[kotuRenk, mark=none, line width=0.9pt] coordinates {(-2.6,-2.6) (0.6,0.6)};
+\nextgroupplot[ylabel={Observed $\ln(V/H)$}, xlabel={Predicted $\ln(V/H)$}, title={(c) 2 s}, title style={font=\footnotesize, at={(0.02,0.80)}, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\addplot[scatter, only marks, mark=square*, mark size=1.95pt, scatter src=explicit, mark options={line width=0pt}] table[x=pred, y=obs, meta=lc] {\figdatadir/fig_obs_pred_T2.dat};
+\addplot[kotuRenk, mark=none, line width=0.9pt] coordinates {(-2.6,-2.6) (0.6,0.6)};
+\nextgroupplot[xlabel={Predicted $\ln(V/H)$}, colorbar right, colorbar style={at={(1.08,0)}, anchor=south west, height=2*\pgfkeysvalueof{/pgfplots/parent axis height}+1.1cm, width=0.25cm, ytick={0,1,2}, yticklabels={1,10,100}, ylabel={Records per cell}, tick label style={font=\fontsize{6.5}{7.5}\selectfont}, label style={font=\fontsize{6.5}{7.5}\selectfont}}, title={(d) 5 s}, title style={font=\footnotesize, at={(0.02,0.80)}, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\addplot[scatter, only marks, mark=square*, mark size=1.95pt, scatter src=explicit, mark options={line width=0pt}] table[x=pred, y=obs, meta=lc] {\figdatadir/fig_obs_pred_T5.dat};
+\addplot[kotuRenk, mark=none, line width=0.9pt] coordinates {(-2.6,-2.6) (0.6,0.6)};
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+% V/H spectra of four further mainshock records
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 2, horizontal sep=1.0cm, vertical sep=1.5cm}, xmode=log, ymode=log, vhbase, vhperiod, xmin=0.045, xmax=12, height=4.9cm, width=0.53\linewidth,
+  xtick={0.05,0.1,0.2,0.5,1,2,5,10}, xticklabels={0.05,0.1,0.2,0.5,1,2,5,10}, ymin=0.15, ymax=5,
+  ytick={0.2,0.3,0.5,1,2}, yticklabels={0.2,0.3,0.5,1,2}, minor ytick={}, unbounded coords=jump,
+  every axis plot/.append style={line width=1.1pt, mark size=1.7pt}, ymin=0.08, ymax=7, ytick={0.1,0.2,0.5,1,2}, yticklabels={0.1,0.2,0.5,1,2}]
+\nextgroupplot[ylabel={$V/H$}, legend columns=4, legend to name=vhrecb, legend style={font=\fontsize{6.5}{7.5}\selectfont, draw=none, /tikz/every even column/.append style={column sep=5pt}}, legend cell align=left, title={(a) Pazarc{\i}k, station 3138, 0 km}, title style={font=\footnotesize, at={(0.02,0.80)}, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\addplot[black, mark=none, line width=1.5pt] table[x=T, y=vh] {\figdatadir/fig_vhrec_84281_obs.dat};
+\addlegendentry{Observed record}
+\addplot[iyiRenk, only marks, mark=*, mark size=2pt] table[x=T, y=vh] {\figdatadir/fig_vhrec_84281_ml.dat};
+\addlegendentry{ML model}
+\addplot[okOrange, dashed, mark=none] table[x=T, y=BC16] {\figdatadir/fig_vhrec_84281_gmm.dat};
+\addlegendentry{BC16}
+\addplot[okPurple, dashdotted, mark=none] table[x=T, y=SBSA16] {\figdatadir/fig_vhrec_84281_gmm.dat};
+\addlegendentry{SBSA16}
+\addplot[okGreen, densely dashed, mark=none] table[x=T, y=GA11] {\figdatadir/fig_vhrec_84281_gmm.dat};
+\addlegendentry{GA11}
+\addplot[okVerm, densely dashdotted, mark=none] table[x=T, y=ZEA18] {\figdatadir/fig_vhrec_84281_gmm.dat};
+\addlegendentry{ZEA18}
+\addplot[refGray, solid, mark=none] table[x=T, y=two3] {\figdatadir/fig_vhrec_84281_gmm.dat};
+\addlegendentry{2/3 rule}
+\addplot[kotuRenk, densely dotted, mark=none] table[x=T, y=tbdy05] {\figdatadir/fig_vhrec_84281_gmm.dat};
+\addlegendentry{TBDY-2018}
+\nextgroupplot[title={(b) Pazarc{\i}k, station 3144, 0 km}, title style={font=\footnotesize, at={(0.02,0.80)}, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\addplot[black, mark=none, line width=1.5pt] table[x=T, y=vh] {\figdatadir/fig_vhrec_84285_obs.dat};
+\addplot[iyiRenk, only marks, mark=*, mark size=2pt] table[x=T, y=vh] {\figdatadir/fig_vhrec_84285_ml.dat};
+\addplot[okOrange, dashed, mark=none] table[x=T, y=BC16] {\figdatadir/fig_vhrec_84285_gmm.dat};
+\addplot[okPurple, dashdotted, mark=none] table[x=T, y=SBSA16] {\figdatadir/fig_vhrec_84285_gmm.dat};
+\addplot[okGreen, densely dashed, mark=none] table[x=T, y=GA11] {\figdatadir/fig_vhrec_84285_gmm.dat};
+\addplot[okVerm, densely dashdotted, mark=none] table[x=T, y=ZEA18] {\figdatadir/fig_vhrec_84285_gmm.dat};
+\addplot[refGray, solid, mark=none] table[x=T, y=two3] {\figdatadir/fig_vhrec_84285_gmm.dat};
+\addplot[kotuRenk, densely dotted, mark=none] table[x=T, y=tbdy05] {\figdatadir/fig_vhrec_84285_gmm.dat};
+\nextgroupplot[ylabel={$V/H$}, xlabel={Period $T$ [s]}, title={(c) Elbistan, station 4406, 16 km}, title style={font=\footnotesize, at={(0.02,0.80)}, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\addplot[black, mark=none, line width=1.5pt] table[x=T, y=vh] {\figdatadir/fig_vhrec_86820_obs.dat};
+\addplot[iyiRenk, only marks, mark=*, mark size=2pt] table[x=T, y=vh] {\figdatadir/fig_vhrec_86820_ml.dat};
+\addplot[okOrange, dashed, mark=none] table[x=T, y=BC16] {\figdatadir/fig_vhrec_86820_gmm.dat};
+\addplot[okPurple, dashdotted, mark=none] table[x=T, y=SBSA16] {\figdatadir/fig_vhrec_86820_gmm.dat};
+\addplot[okGreen, densely dashed, mark=none] table[x=T, y=GA11] {\figdatadir/fig_vhrec_86820_gmm.dat};
+\addplot[okVerm, densely dashdotted, mark=none] table[x=T, y=ZEA18] {\figdatadir/fig_vhrec_86820_gmm.dat};
+\addplot[refGray, solid, mark=none] table[x=T, y=two3] {\figdatadir/fig_vhrec_86820_gmm.dat};
+\addplot[kotuRenk, densely dotted, mark=none] table[x=T, y=tbdy05] {\figdatadir/fig_vhrec_86820_gmm.dat};
+\nextgroupplot[xlabel={Period $T$ [s]}, title={(d) Elbistan, station 4611, 26 km}, title style={font=\footnotesize, at={(0.02,0.80)}, anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}]
+\addplot[black, mark=none, line width=1.5pt] table[x=T, y=vh] {\figdatadir/fig_vhrec_86827_obs.dat};
+\addplot[iyiRenk, only marks, mark=*, mark size=2pt] table[x=T, y=vh] {\figdatadir/fig_vhrec_86827_ml.dat};
+\addplot[okOrange, dashed, mark=none] table[x=T, y=BC16] {\figdatadir/fig_vhrec_86827_gmm.dat};
+\addplot[okPurple, dashdotted, mark=none] table[x=T, y=SBSA16] {\figdatadir/fig_vhrec_86827_gmm.dat};
+\addplot[okGreen, densely dashed, mark=none] table[x=T, y=GA11] {\figdatadir/fig_vhrec_86827_gmm.dat};
+\addplot[okVerm, densely dashdotted, mark=none] table[x=T, y=ZEA18] {\figdatadir/fig_vhrec_86827_gmm.dat};
+\addplot[refGray, solid, mark=none] table[x=T, y=two3] {\figdatadir/fig_vhrec_86827_gmm.dat};
+\addplot[kotuRenk, densely dotted, mark=none] table[x=T, y=tbdy05] {\figdatadir/fig_vhrec_86827_gmm.dat};
+\end{groupplot}
+\node[anchor=north] at ($(group c1r2.south)!0.5!(group c2r2.south)+(0,-0.95cm)$) {\pgfplotslegendfromname{vhrecb}};
+\end{tikzpicture}

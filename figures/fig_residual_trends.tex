@@ -1,12 +1,12 @@
 % F11 (round 2) residual diagnostics of the CV-selected model (seed 0), binned mean +/- 1 SE.
-% (a) between-event terms vs magnitude; (b, c) within-event residuals vs R_hyp and V_S30 at T = 1 s.
+% Between-event terms vs magnitude.
 % Open markers: bins with fewer than 3 events/records (no error bar).
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=1 by 3, vertical sep=1.5cm}, vhbase, height=4.6cm,
+\begin{groupplot}[group style={group size=1 by 1}, vhbase, height=4.6cm,
   y tick label style={/pgf/number format/fixed, /pgf/number format/precision=2}]
 \nextgroupplot[ylabel={Between-event term $\delta B$}, xlabel={Magnitude $M$}, xmin=3.0, xmax=8.0, ymin=-0.25, ymax=0.32,
   legend columns=2, legend style={at={(0.02,0.97)}, anchor=north west, fill=white, fill opacity=0.9, text opacity=1},
-  title={(a)}, title style={font=\small, at={(0.98,0.05)}, anchor=south east, fill=white, inner sep=1pt}]
+  ]
 \addplot[refGray, line width=0.8pt, forget plot] coordinates {(3.0,0) (8.0,0)};
 \addplot[black, dashed, mark=*, mark size=1.2pt, line width=1.0pt, vherr] table[x=x, y=mean, y error=se] {\figdatadir/fig_trend_dB_dev_T1.dat};
 \addlegendentry{Development, 1\,s}
@@ -19,23 +19,5 @@
 \addplot[okSky, only marks, mark=square, forget plot] table[x=x, y=mean] {\figdatadir/fig_trend_dB_kseq_T0.2_few.dat};
 \addplot[iyiRenk, only marks, mark=o, forget plot] table[x=x, y=mean] {\figdatadir/fig_trend_dB_kseq_T1_few.dat};
 \addplot[kotuRenk, only marks, mark=triangle, forget plot] table[x=x, y=mean] {\figdatadir/fig_trend_dB_kseq_T5_few.dat};
-\nextgroupplot[ylabel={Within-event $\delta W$, 1\,s}, xlabel={Hypocentral distance $R_\mathrm{hyp}$ [km]}, xmode=log, xmin=5, xmax=700,
-  ymin=-0.55, ymax=0.55, xtick={5,10,20,50,100,200,500}, xticklabels={5,10,20,50,100,200,500}, minor xtick={},
-  legend columns=3, legend style={at={(0.5,0.97)}, anchor=north, fill=white, fill opacity=0.9, text opacity=1},
-  title={(b)}, title style={font=\small, at={(0.98,0.05)}, anchor=south east, fill=white, inner sep=1pt}]
-\addplot[refGray, line width=0.8pt, forget plot] coordinates {(5,0) (700,0)};
-\addplot[black, dashed, mark=*, mark size=1.2pt, line width=1.0pt, vherr] table[x=x, y=mean, y error=se] {\figdatadir/fig_trend_Rhyp_dev_T1.dat};
-\addlegendentry{Development}
-\addplot[iyiRenk, mark=square*, vherr] table[x=x, y=mean, y error=se] {\figdatadir/fig_trend_Rhyp_seen_T1.dat};
-\addlegendentry{2023, seen stations}
-\addplot[kotuRenk, densely dotted, mark=triangle*, vherr] table[x=x, y=mean, y error=se] {\figdatadir/fig_trend_Rhyp_unseen_T1.dat};
-\addlegendentry{2023, unseen stations}
-\nextgroupplot[ylabel={Within-event $\delta W$, 1\,s}, xlabel={$V_{S30}$ [m/s]}, xmode=log, xmin=200, xmax=1100,
-  ymin=-0.35, ymax=0.7, xtick={200,300,500,700,1000}, xticklabels={200,300,500,700,1000}, minor xtick={},
-  title={(c)}, title style={font=\small, at={(0.98,0.05)}, anchor=south east, fill=white, inner sep=1pt}]
-\addplot[refGray, line width=0.8pt, forget plot] coordinates {(200,0) (1100,0)};
-\addplot[black, dashed, mark=*, mark size=1.2pt, line width=1.0pt, vherr] table[x=x, y=mean, y error=se] {\figdatadir/fig_trend_Vs30_dev_T1.dat};
-\addplot[iyiRenk, mark=square*, vherr] table[x=x, y=mean, y error=se] {\figdatadir/fig_trend_Vs30_seen_T1.dat};
-\addplot[kotuRenk, densely dotted, mark=triangle*, vherr] table[x=x, y=mean, y error=se] {\figdatadir/fig_trend_Vs30_unseen_T1.dat};
 \end{groupplot}
 \end{tikzpicture}

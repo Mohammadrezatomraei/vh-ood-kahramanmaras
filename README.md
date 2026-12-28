@@ -38,6 +38,9 @@ python code/run_all.py              # full run: all steps s01–s19, then the sa
 python code/run_all.py --smoke      # quick check on 25 % of development events
 python code/run_all.py --step s03   # a single step
 python code/s20_vertical_usable.py  # vertical-component usable-period sensitivity (stored predictions)
+python code/s22_vh_spectra.py       # V/H spectra and error summaries for the spectra and error figures (stored predictions)
+python code/s23_faulty_record.py    # locked gap without the record with a faulty vertical channel (stored predictions)
+python figures/scripts/fig_vh_spectra.py   # data of the V/H spectra, error-analysis and observed-vs-predicted figures
 python figures/scripts/fig_data_overview.py <gmrt_grid.asc>   # map relief and data-overview figures
 ```
 
@@ -73,7 +76,7 @@ Models predict ln(V/H). Predictor columns, in order: `Mag, Depth, Rhyp (km), Vs3
 
 | Path | Content |
 |---|---|
-| `code/` | experiment steps `s01`–`s20`, model export `s21`, shared definitions (`common.py`: partitions, target, features, metrics), mixed-effects REML (`mixed.py`) |
+| `code/` | experiment steps `s01`–`s20`, model export `s21`, descriptive spectra and error checks `s22`–`s23`, shared definitions (`common.py`: partitions, target, features, metrics), mixed-effects REML (`mixed.py`) |
 | `models/` | trained models and their manifest (see above) |
 | `results/` | result tables of the full run (CSV/JSON) used for every number in the article |
 | `evidence/` | `evidence.json` (ledger linking reported numbers to result files) and generated LaTeX tables |
