@@ -6,7 +6,7 @@ authors:
     given-names: Mohammadreza
     affiliation: Ostim Technical University
 license: MIT
-version: 1.0.0
+version: 1.1.0
 type: software
 repository-code: "https://github.com/Mohammadrezatomraei/vh-ood-kahramanmaras"
 keywords:
